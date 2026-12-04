@@ -63,30 +63,79 @@
       <p class="load-error">Chargement de la politique de confidentialité…</p>
     </div>
     <script>
-      // Load the complete, canonical policy instead of keeping a stale duplicate here.
-      const source = 'https://raw.githubusercontent.com/Hr-esolution/habitflow/afaacdb4ce8adb475c8e86037c87cf47e9860497/docs/privacy-policy/index.html';
+      // Load the canonical policy in the browser's preferred supported language.
+      const sourceBase = 'https://raw.githubusercontent.com/Hr-esolution/habitflow/afaacdb4ce8adb475c8e86037c87cf47e9860497/docs/privacy-policy/';
       const sourcePage = 'https://github.com/Hr-esolution/habitflow/blob/main/docs/privacy-policy/';
-      fetch(source)
-        .then((response) => {
-          if (!response.ok) throw new Error('Policy unavailable');
-          return response.text();
-        })
-        .then((html) => {
-          const parsed = new DOMParser().parseFromString(html, 'text/html');
-          const container = document.getElementById('policy');
-          container.replaceChildren();
-          for (const selector of ['header', 'main', 'footer']) {
-            const section = parsed.querySelector(selector);
-            if (section) container.appendChild(document.importNode(section, true));
+      const languageFiles = { fr: 'index.html', en: 'index.en.html', ar: 'index.ar.html' };
+      const supportedLanguages = Object.keys(languageFiles);
+
+      let savedLanguage = null;
+      try {
+        savedLanguage = localStorage.getItem('habitflow_language');
+      } catch (_) {
+        // Storage may be disabled; browser language detection still works.
+      }
+
+      const browserLanguages = navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language || 'fr'];
+      const browserLanguage = browserLanguages
+        .map((language) => language.toLowerCase().split('-')[0])
+        .find((language) => supportedLanguages.includes(language));
+      const preferredLanguage = supportedLanguages.includes(savedLanguage)
+        ? savedLanguage
+        : browserLanguage || 'fr';
+
+      async function loadPolicy(language) {
+        const response = await fetch(sourceBase + languageFiles[language]);
+        if (!response.ok) throw new Error('Policy unavailable');
+        return response.text();
+      }
+
+      (async () => {
+        let language = preferredLanguage;
+        let html;
+        try {
+          html = await loadPolicy(language);
+        } catch (_) {
+          language = 'fr';
+          try {
+            html = await loadPolicy(language);
+          } catch (error) {
+            throw error;
           }
-          container.querySelectorAll('.languages a').forEach((link) => {
-            const languageFile = link.getAttribute('href');
+        }
+
+        const parsed = new DOMParser().parseFromString(html, 'text/html');
+        const container = document.getElementById('policy');
+        container.replaceChildren();
+        document.documentElement.lang = language;
+
+        for (const selector of ['header', 'main', 'footer']) {
+          const section = parsed.querySelector(selector);
+          if (section) container.appendChild(document.importNode(section, true));
+        }
+
+        container.querySelectorAll('.languages a').forEach((link) => {
+          const languageFile = link.getAttribute('href').split('/').pop();
+          const linkLanguage = Object.keys(languageFiles).find(
+            (code) => languageFiles[code] === languageFile
+          );
+          if (linkLanguage) {
             link.href = sourcePage + languageFile;
-          });
-        })
-        .catch(() => {
-          document.getElementById('policy').innerHTML = '<div class="load-error"><h1>Politique de confidentialité — HabitFlow</h1><p>La politique n’a pas pu être chargée pour le moment.</p><p><a href="https://github.com/Hr-esolution/habitflow/tree/main/docs/privacy-policy">Consulter la politique sur le dépôt HabitFlow</a>.</p></div>';
+            link.addEventListener('click', () => {
+              try {
+                localStorage.setItem('habitflow_language', linkLanguage);
+              } catch (_) {
+                // The language link still works when storage is disabled.
+              }
+            });
+          }
         });
+      })().catch(() => {
+        document.getElementById('policy').innerHTML =
+          '<div class="load-error"><h1>Politique de confidentialité — HabitFlow</h1><p>La politique n’a pas pu être chargée pour le moment.</p><p><a href="https://github.com/Hr-esolution/habitflow/tree/main/docs/privacy-policy">Consulter la politique sur GitHub</a></p></div>';
+      });
     </script>
   </body>
 </html>
