@@ -63,32 +63,38 @@
       <p class="load-error">Chargement de la politique de confidentialité…</p>
     </div>
     <script>
-      // Load the canonical policy in the browser's preferred supported language.
       const sourceBase = 'https://raw.githubusercontent.com/Hr-esolution/habitflow/afaacdb4ce8adb475c8e86037c87cf47e9860497/docs/privacy-policy/';
+      const apiBase = 'https://api.github.com/repos/Hr-esolution/habitflow/contents/docs/privacy-policy/';
       const languageFiles = { fr: 'index.html', en: 'index.en.html', ar: 'index.ar.html' };
       const supportedLanguages = Object.keys(languageFiles);
 
       let savedLanguage = null;
-      try {
-        savedLanguage = localStorage.getItem('habitflow_language');
-      } catch (_) {
-        // Storage may be disabled; browser language detection still works.
-      }
+      try { savedLanguage = localStorage.getItem('habitflow_language'); } catch (_) {}
 
-      const browserLanguages = navigator.languages?.length
-        ? navigator.languages
-        : [navigator.language || 'fr'];
+      const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language || 'fr'];
       const browserLanguage = browserLanguages
         .map((language) => language.toLowerCase().split('-')[0])
         .find((language) => supportedLanguages.includes(language));
-      const preferredLanguage = supportedLanguages.includes(savedLanguage)
-        ? savedLanguage
-        : browserLanguage || 'fr';
+      const preferredLanguage = supportedLanguages.includes(savedLanguage) ? savedLanguage : browserLanguage || 'fr';
 
       async function loadPolicy(language) {
-        const response = await fetch(sourceBase + languageFiles[language]);
+        const filename = languageFiles[language];
+        try {
+          const response = await fetch(sourceBase + filename);
+          if (response.ok) return await response.text();
+        } catch (_) {
+          // Try GitHub's Contents API if raw.githubusercontent.com is unavailable.
+        }
+
+        const response = await fetch(apiBase + filename + '?ref=afaacdb4ce8adb475c8e86037c87cf47e9860497', {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
         if (!response.ok) throw new Error('Policy unavailable');
-        return response.text();
+        const file = await response.json();
+        if (!file.content || file.encoding !== 'base64') throw new Error('Invalid policy response');
+        const binary = atob(file.content.replace(/\s/g, ''));
+        const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+        return new TextDecoder('utf-8').decode(bytes);
       }
 
       function showPolicy(html, language) {
@@ -96,11 +102,8 @@
         const container = document.getElementById('policy');
         container.replaceChildren();
         document.documentElement.lang = language;
-        if (parsed.documentElement.dir) {
-          document.documentElement.dir = parsed.documentElement.dir;
-        } else {
-          document.documentElement.removeAttribute('dir');
-        }
+        if (parsed.documentElement.dir) document.documentElement.dir = parsed.documentElement.dir;
+        else document.documentElement.removeAttribute('dir');
         document.title = parsed.title || 'HabitFlow — Privacy policy';
 
         for (const selector of ['header', 'main', 'footer']) {
@@ -108,28 +111,20 @@
           if (section) container.appendChild(document.importNode(section, true));
         }
 
-        // Keep language selection on this published HTML page, not on GitHub's file viewer.
         container.querySelectorAll('.languages a').forEach((link) => {
-          const languageFile = link.getAttribute('href').split('/').pop();
-          const linkLanguage = Object.keys(languageFiles).find(
-            (code) => languageFiles[code] === languageFile
-          );
-          if (linkLanguage) {
-            link.addEventListener('click', async (event) => {
-              event.preventDefault();
-              try {
-                const nextHtml = await loadPolicy(linkLanguage);
-                showPolicy(nextHtml, linkLanguage);
-                try {
-                  localStorage.setItem('habitflow_language', linkLanguage);
-                } catch (_) {
-                  // Language switching still works when storage is disabled.
-                }
-              } catch (_) {
-                // Keep the current policy visible if a language cannot be loaded.
-              }
-            });
-          }
+          const filename = link.getAttribute('href').split('/').pop();
+          const nextLanguage = Object.keys(languageFiles).find((code) => languageFiles[code] === filename);
+          if (!nextLanguage) return;
+          link.addEventListener('click', async (event) => {
+            event.preventDefault();
+            try {
+              const nextHtml = await loadPolicy(nextLanguage);
+              showPolicy(nextHtml, nextLanguage);
+              try { localStorage.setItem('habitflow_language', nextLanguage); } catch (_) {}
+            } catch (_) {
+              document.getElementById('policy').insertAdjacentHTML('beforeend', '<p class="load-error">Impossible de charger cette langue. Vérifiez votre connexion et réessayez.</p>');
+            }
+          });
         });
       }
 
@@ -137,16 +132,11 @@
         let language = preferredLanguage;
         try {
           let html;
-          try {
-            html = await loadPolicy(language);
-          } catch (_) {
-            language = 'fr';
-            html = await loadPolicy(language);
-          }
+          try { html = await loadPolicy(language); }
+          catch (_) { language = 'fr'; html = await loadPolicy(language); }
           showPolicy(html, language);
         } catch (_) {
-          document.getElementById('policy').innerHTML =
-            '<div class="load-error"><h1>Politique de confidentialité — HabitFlow</h1><p>La politique n’a pas pu être chargée pour le moment. Vérifiez votre connexion, puis actualisez la page.</p></div>';
+          document.getElementById('policy').innerHTML = '<div class="load-error"><h1>Politique de confidentialité — HabitFlow</h1><p>Le contenu ne peut pas être téléchargé depuis GitHub pour le moment. Vérifiez votre connexion, puis actualisez la page.</p></div>';
         }
       })();
     </script>
