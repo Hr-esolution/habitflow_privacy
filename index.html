@@ -6,139 +6,98 @@
     <meta name="description" content="Politique de confidentialité de l’application HabitFlow.">
     <meta name="theme-color" content="#f4f6f4">
     <title>Politique de confidentialité — HabitFlow</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --page: #f4f6f4;
-        --card: #fff;
-        --ink: #18251f;
-        --muted: #5d6b63;
-        --line: #dce4de;
-        --accent: #176845;
-        --soft: #e8f2eb;
-        --shadow: 0 10px 28px #18251f0b;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-      a { color: var(--accent); overflow-wrap: anywhere; }
-      .hero { padding: 44px 20px 36px; background: #e8f2eb; border-bottom: 1px solid var(--line); }
-      .wrap { width: min(880px, calc(100% - 32px)); margin: 0 auto; }
-      .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-      .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--accent); color: white; font-size: 1rem; }
-      h1 { margin: 22px 0 9px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.035em; }
-      [dir="rtl"] h1 { letter-spacing: normal; }
-      .hero p { max-width: 650px; margin: 0; color: var(--muted); font-size: 1.04rem; }
-      .updated { display: inline-block; margin-top: 19px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font-size: .82rem; }
-      .languages { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
-      .languages a, .languages span { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .84rem; font-weight: 700; text-decoration: none; }
-      .languages [aria-current="page"] { background: var(--accent); border-color: var(--accent); color: white; }
-      main { padding: 24px 0 48px; }
-      .card { margin: 0 0 14px; padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: 17px; background: var(--card); box-shadow: var(--shadow); }
-      h2 { margin: 0 0 11px; font-size: 1.23rem; line-height: 1.3; }
-      p { margin: 8px 0; }
-      ul { margin: 9px 0; padding-inline-start: 23px; }
-      li { margin: 5px 0; }
-      .summary { border-inline-start: 4px solid var(--accent); background: var(--soft); }
-      .contact { display: grid; gap: 7px; margin-top: 10px; }
-      footer { padding: 4px 0 30px; color: var(--muted); text-align: center; font-size: .85rem; }
-      .load-error { width: min(880px, calc(100% - 32px)); margin: 32px auto; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-      @media (prefers-color-scheme: dark) {
-        :root { --page: #101815; --card: #1b2420; --ink: #f1f5f2; --muted: #b2beb6; --line: #35423b; --accent: #68d49a; --soft: #22372b; --shadow: 0 10px 28px #0002; }
-        .hero { background: #18271f; }
-      }
-      @media print {
-        body { background: white; color: #111; }
-        .hero { padding: 24px 0; background: white; }
-        .wrap { width: 100%; }
-        .card { box-shadow: none; break-inside: avoid; }
-        .languages { display: none; }
-        a { color: inherit; text-decoration: none; }
-      }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    </style>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <div id="policy" aria-live="polite">
-      <p class="load-error">Chargement de la politique de confidentialité…</p>
-    </div>
-    <script>
-      const sourceBase = 'https://raw.githubusercontent.com/Hr-esolution/habitflow/afaacdb4ce8adb475c8e86037c87cf47e9860497/docs/privacy-policy/';
-      const apiBase = 'https://api.github.com/repos/Hr-esolution/habitflow/contents/docs/privacy-policy/';
-      const languageFiles = { fr: 'index.html', en: 'index.en.html', ar: 'index.ar.html' };
-      const supportedLanguages = Object.keys(languageFiles);
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">H</span> HabitFlow</div>
+        <nav class="languages" aria-label="Langue">
+          <span aria-current="page">Français</span>
+          <a href="index.en.html" lang="en" hreflang="en">English</a>
+          <a href="index.ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+        </nav>
+        <h1>Politique de confidentialité</h1>
+        <p>Voici comment HabitFlow enregistre les informations nécessaires à vos habitudes, comment les exports fonctionnent et comment effacer vos données locales.</p>
+        <span class="updated">Mise à jour : 3 décembre 2026</span>
+      </div>
+    </header>
 
-      let savedLanguage = null;
-      try { savedLanguage = localStorage.getItem('habitflow_language'); } catch (_) {}
+    <main class="wrap">
+      <section class="card summary">
+        <h2>En bref</h2>
+        <p>HabitFlow fonctionne sans compte ni serveur HabitFlow. Dans la version actuelle, vos habitudes, humeurs, notes, défis et alarmes sont enregistrés sur votre appareil. L’application ne comprend ni publicité ni SDK d’analytics. Si vous créez et partagez un export, vous choisissez sa destination dans la feuille de partage du système.</p>
+      </section>
 
-      const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language || 'fr'];
-      const browserLanguage = browserLanguages
-        .map((language) => language.toLowerCase().split('-')[0])
-        .find((language) => supportedLanguages.includes(language));
-      const preferredLanguage = supportedLanguages.includes(savedLanguage) ? savedLanguage : browserLanguage || 'fr';
+      <section class="card">
+        <h2>1. Éditeur et contact</h2>
+        <p>HabitFlow est éditée sous le nom HabitFlow. Pour toute question sur cette politique, une demande relative à la confidentialité ou une question concernant vos données, utilisez les coordonnées ci-dessous.</p>
+      </section>
 
-      async function loadPolicy(language) {
-        const filename = languageFiles[language];
-        try {
-          const response = await fetch(sourceBase + filename);
-          if (response.ok) return await response.text();
-        } catch (_) {
-          // Try GitHub's Contents API if raw.githubusercontent.com is unavailable.
-        }
+      <section class="card">
+        <h2>2. Informations enregistrées sur l’appareil</h2>
+        <p>Les informations que vous saisissez ou choisissez sont conservées dans l’espace local de l’application :</p>
+        <ul>
+          <li>les noms, icônes, couleurs, types de suivi, objectifs quotidiens ou hebdomadaires, cibles de série, unités et jours des habitudes ;</li>
+          <li>les heures et jours de rappel, les sons de validation et l’état d’archivage ;</li>
+          <li>les réalisations datées, les quantités ou durées enregistrées, les états de pause ou d’omission et les notes ;</li>
+          <li>les noms, étapes et ordre des routines ;</li>
+          <li>les défis configurés (nom, période, séances visées et habitudes incluses), les notes d’humeur datées et les alarmes de réveil (nom, heure, jours et son) ;</li>
+          <li>les préférences de langue, de thème, d’activation des sons de validation et de son des rappels.</li>
+        </ul>
+        <p>Les habitudes, entrées, routines, défis, humeurs et alarmes sont stockés dans une base SQLite dans l’espace privé de l’application. Les préférences sont enregistrées dans les réglages locaux de l’application. Les champs de nom et de note sont libres : évitez d’y saisir des informations que vous ne souhaitez pas conserver sur l’appareil ou inclure dans un export.</p>
+      </section>
 
-        const response = await fetch(apiBase + filename + '?ref=afaacdb4ce8adb475c8e86037c87cf47e9860497', {
-          headers: { Accept: 'application/vnd.github+json' }
-        });
-        if (!response.ok) throw new Error('Policy unavailable');
-        const file = await response.json();
-        if (!file.content || file.encoding !== 'base64') throw new Error('Invalid policy response');
-        const binary = atob(file.content.replace(/\s/g, ''));
-        const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
-        return new TextDecoder('utf-8').decode(bytes);
-      }
+      <section class="card">
+        <h2>3. Utilisation et transmission des informations</h2>
+        <p>HabitFlow utilise ces informations pour afficher vos habitudes et routines, calculer votre progression et vos défis, présenter vos tendances d’humeur et préparer les rappels et alarmes que vous avez configurés. La version actuelle n’exige pas de compte; le code de l’application ne transmet pas ces informations à un serveur HabitFlow. Aucun SDK d’analytics, de publicité ou de suivi publicitaire n’est intégré au projet.</p>
+        <p>L’application ne demande pas l’accès à vos contacts, à votre localisation, à vos photos, à votre caméra, à votre microphone ou à des données de santé. Les sons de rappel et de validation sont des fichiers audio fournis avec l’application; HabitFlow ne réalise pas d’enregistrement audio.</p>
+        <p>La base locale n’est pas protégée par un mot de passe HabitFlow. Protégez l’accès à votre appareil. Le chiffrement par mot de passe s’applique uniquement à la sauvegarde .hfb décrite ci-dessous.</p>
+      </section>
 
-      function showPolicy(html, language) {
-        const parsed = new DOMParser().parseFromString(html, 'text/html');
-        const container = document.getElementById('policy');
-        container.replaceChildren();
-        document.documentElement.lang = language;
-        if (parsed.documentElement.dir) document.documentElement.dir = parsed.documentElement.dir;
-        else document.documentElement.removeAttribute('dir');
-        document.title = parsed.title || 'HabitFlow — Privacy policy';
+      <section class="card">
+        <h2>4. Notifications locales</h2>
+        <p>Si vous activez un rappel ou une alarme et accordez l’autorisation système, HabitFlow programme une notification sur l’appareil. Le système reçoit le nom de l’habitude ou de l’alarme, le texte de notification, l’heure, les jours programmés et une référence interne afin de présenter et gérer cette alerte. HabitFlow ne reçoit pas de rapport de livraison.</p>
+        <p>Vous pouvez désactiver un rappel ou une alarme dans HabitFlow ou révoquer l’autorisation depuis les réglages système. La livraison dépend aussi des réglages de l’appareil. Sur Android, les alarmes à l’heure exacte dépendent de l’autorisation d’alarmes exactes; sur iPhone, le mode Concentration ou silencieux peut modifier l’alerte.</p>
+      </section>
 
-        for (const selector of ['header', 'main', 'footer']) {
-          const section = parsed.querySelector(selector);
-          if (section) container.appendChild(document.importNode(section, true));
-        }
+      <section class="card">
+        <h2>5. Exports, chiffrement et partage</h2>
+        <ul>
+          <li>Le fichier JSON contient les habitudes, leur historique, les routines et leurs liens, les défis, les humeurs et les alarmes de réveil.</li>
+          <li>Le fichier CSV contient l’historique des habitudes (statut, valeur, unité et note) sous une forme lisible dans un tableur; il ne contient pas les défis, humeurs et alarmes, et ne sert pas à restaurer une sauvegarde.</li>
+          <li>Le fichier .hfb est chiffré localement avec PBKDF2-HMAC-SHA256 et AES-256-GCM. Le mot de passe doit comporter au moins 10 caractères; HabitFlow ne le conserve pas et ne peut pas le récupérer.</li>
+        </ul>
+        <p>Les fichiers JSON et CSV ne sont pas chiffrés par HabitFlow. Vous choisissez vous-même de créer l’export et de le partager avec les outils de l’appareil. Si vous l’enregistrez dans Fichiers, l’envoyez à un fournisseur cloud ou le transmettez à une autre application, cette destination reçoit une copie et applique ses propres pratiques de confidentialité. HabitFlow ne voit pas la destination choisie.</p>
+      </section>
 
-        container.querySelectorAll('.languages a').forEach((link) => {
-          const filename = link.getAttribute('href').split('/').pop();
-          const nextLanguage = Object.keys(languageFiles).find((code) => languageFiles[code] === filename);
-          if (!nextLanguage) return;
-          link.addEventListener('click', async (event) => {
-            event.preventDefault();
-            try {
-              const nextHtml = await loadPolicy(nextLanguage);
-              showPolicy(nextHtml, nextLanguage);
-              try { localStorage.setItem('habitflow_language', nextLanguage); } catch (_) {}
-            } catch (_) {
-              document.getElementById('policy').insertAdjacentHTML('beforeend', '<p class="load-error">Impossible de charger cette langue. Vérifiez votre connexion et réessayez.</p>');
-            }
-          });
-        });
-      }
+      <section class="card">
+        <h2>6. Services Apple, Android et sauvegardes de l’appareil</h2>
+        <p>Le système d’exploitation gère les notifications. Selon vos réglages, Apple ou Android peut également inclure les données de l’application dans les sauvegardes de l’appareil. HabitFlow ne contrôle pas ces sauvegardes système et n’y accède pas. Consultez les réglages de votre appareil et la politique de votre fournisseur pour connaître leur fonctionnement.</p>
+      </section>
 
-      (async () => {
-        let language = preferredLanguage;
-        try {
-          let html;
-          try { html = await loadPolicy(language); }
-          catch (_) { language = 'fr'; html = await loadPolicy(language); }
-          showPolicy(html, language);
-        } catch (_) {
-          document.getElementById('policy').innerHTML = '<div class="load-error"><h1>Politique de confidentialité — HabitFlow</h1><p>Le contenu ne peut pas être téléchargé depuis GitHub pour le moment. Vérifiez votre connexion, puis actualisez la page.</p></div>';
-        }
-      })();
-    </script>
+      <section class="card">
+        <h2>7. Conservation et suppression</h2>
+        <p>Les données locales sont conservées jusqu’à ce que vous les supprimiez ou effaciez les données de l’application. Pour supprimer une habitude et son historique dans HabitFlow, archivez-la depuis Habitudes, puis utilisez la corbeille dans la section Archivées. Supprimer une routine ne supprime pas les habitudes qui la composent.</p>
+        <p>HabitFlow ne possède pas de compte utilisateur ni de copie serveur des habitudes à effacer à distance. Pour supprimer toutes les données locales et préférences, utilisez les réglages de stockage/suppression de l’application de votre appareil ou supprimez l’application. Les sauvegardes système ou cloud, si elles sont activées, restent gérées par Apple ou Google. Supprimez séparément tout export conservé ou partagé.</p>
+        <p>Pour désactiver les notifications, utilisez les réglages système ou désactivez les rappels dans HabitFlow. Les sons de validation peuvent être coupés dans Réglages de l’application.</p>
+      </section>
+
+      <section class="card">
+        <h2>8. Évolution de cette politique</h2>
+        <p>Cette politique décrit les pratiques de la version actuelle d’HabitFlow. Si les fonctions ou les pratiques de données changent, le texte sera mis à jour avec une nouvelle date de révision.</p>
+      </section>
+
+      <section class="card" id="contact">
+        <h2>Contact confidentialité</h2>
+        <p>Pour poser une question ou adresser une demande de confidentialité :</p>
+        <div class="contact">
+          <a href="mailto:mindcom2018@gmail.com">mindcom2018@gmail.com</a>
+          <a href="tel:+212693936271">+212693936271</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">HabitFlow · Politique de confidentialité · 3 décembre 2026</footer>
   </body>
 </html>

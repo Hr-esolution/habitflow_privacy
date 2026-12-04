@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HabitFlow privacy policy: local data, reminders, backups, and deletion.">
+    <meta name="theme-color" content="#f4f6f4">
+    <title>Privacy policy — HabitFlow</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">H</span> HabitFlow</div>
+        <nav class="languages" aria-label="Language">
+          <a href="index.html" lang="fr" hreflang="fr">Français</a>
+          <span aria-current="page">English</span>
+          <a href="index.ar.html" lang="ar" hreflang="ar" dir="rtl">العربية</a>
+        </nav>
+        <h1>Privacy policy</h1>
+        <p>This policy explains what HabitFlow stores, how reminders and backups work, and how you can remove local data.</p>
+        <span class="updated">Last updated: December 3, 2026</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card summary">
+        <h2>In brief</h2>
+        <p>HabitFlow does not require an account. Your habits, notes, completions, routines, challenges, mood entries, and alarms are stored on your device. The current app does not send this information to a HabitFlow server and contains no advertising or analytics SDK. You choose whether to export and where to share an export.</p>
+      </section>
+
+      <section class="card">
+        <h2>1. Who publishes HabitFlow?</h2>
+        <p>HabitFlow is published under the name HabitFlow. For questions about this policy or a privacy request, use the contact details at the end of this page.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Information stored on your device</h2>
+        <p>HabitFlow stores the information you enter locally: habit names and settings (tracking type, daily or weekly goal, streak target, unit, days, color, icon, reminders, and completion sound); dated progress values and notes; routine names and steps; challenge settings; mood ratings and notes; and wake-up alarm names, times, days, and sounds.</p>
+        <p>Language and theme preferences, the completion sound setting, and reminder sound are stored in the app’s local settings. Habit settings and history are kept in an SQLite database in the app’s private storage. Name and note fields accept free text. Do not enter information that you do not want stored on this device or included in a backup file.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. How information is used and shared</h2>
+        <p>This information is used to operate HabitFlow: display your habits and routines, calculate progress, challenges, and mood trends, and schedule the reminders and alarms you configure. The current version does not require an account, and the app code does not send this information to a HabitFlow server. The project includes no analytics tool, advertising, or advertising-tracking SDK.</p>
+        <p>The app does not request access to your contacts, location, photos, camera, microphone, or health data. Alarm and completion sounds are audio files included with the app; the app does not record you.</p>
+        <p>The local database is not encrypted with a HabitFlow password. Protect access to your device. Only the .hfb backup uses the password-based encryption described below.</p>
+      </section>
+
+      <section class="card">
+        <h2>4. Local notifications</h2>
+        <p>If you enable reminders or alarms and grant permission, HabitFlow schedules notifications on your device. The system receives the habit or alarm name, notification text, time, scheduled days, and an internal identifier to display and manage the alert. HabitFlow does not receive delivery reports.</p>
+        <p>On Android, exact-time alarms also depend on the relevant system permission. On iPhone, Focus and Silent modes may change the alert. You can turn off an alarm in the app or revoke notification permissions in system settings.</p>
+      </section>
+
+      <section class="card">
+        <h2>5. Backups and sharing at your request</h2>
+        <p>The JSON export contains habits, dated entries, routines and their links, challenges, mood, and wake-up alarms. CSV contains habit entry history (status, value, unit, and note) and cannot be restored. HabitFlow does not encrypt JSON or CSV exports. The .hfb backup is encrypted on your device with PBKDF2-HMAC-SHA256 and AES-256-GCM; choose a password of at least 10 characters. HabitFlow neither sends nor stores the password. If you lose it, HabitFlow cannot decrypt the file.</p>
+        <p>You decide whether to create an export and share it using the system share sheet. If you save the file in Files, send it to another service, or share it with another app, that destination and its provider may receive a copy and apply their own privacy practices. HabitFlow cannot see where you send it.</p>
+      </section>
+
+      <section class="card">
+        <h2>6. System services and device backups</h2>
+        <p>Apple or Android manages notifications and may include app data in device backups, depending on system settings and policies. HabitFlow does not control or access these system backups. Check your platform provider’s settings and policy to see whether cloud backup is enabled.</p>
+      </section>
+
+      <section class="card">
+        <h2>7. Retention and deletion</h2>
+        <p>Data stays in the app’s storage until you delete it or erase the app’s data. In Habits, archive a habit, then delete it from Archived to permanently remove that habit and its history. Deleting a routine does not delete its habits. Exported files must be deleted separately from each place where you saved or shared them.</p>
+        <p>HabitFlow has no user account or server copy of your habits to delete remotely. To erase all local data and preferences, use your device’s app storage or deletion settings, or uninstall the app. Device or cloud backups, if enabled, are managed by Apple or Google and may be retained under their rules.</p>
+        <p>You can turn off notifications at any time in your device settings, or disable completion sounds in HabitFlow Settings.</p>
+      </section>
+
+      <section class="card">
+        <h2>8. Security and policy updates</h2>
+        <p>HabitFlow limits its use of information to local data needed for its features. Device lock, storage encryption, and device backups also depend on your system settings. If the app’s practices change, this policy will be updated and its revision date will change.</p>
+      </section>
+
+      <section class="card" id="contact">
+        <h2>Privacy contact</h2>
+        <p>For a question or request about your data:</p>
+        <div class="contact">
+          <a href="mailto:mindcom2018@gmail.com">mindcom2018@gmail.com</a>
+          <a href="tel:+212693936271">+212693936271</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">HabitFlow · Privacy policy · December 3, 2026</footer>
+  </body>
+</html>
